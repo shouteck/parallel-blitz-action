@@ -2,15 +2,24 @@
 
 **Jest to Vitest in one pull request, proven by six gates.**
 
-Up to 81% faster test runs. Zero application source edits. If your CI isn't green, you get 100% of your money back.
+Up to 81% faster test runs. Zero application source edits. No API key needed. If your CI isn't green, you get 100% of your money back.
 
 [**Migrate a repository: $49 flat**](mailto:shouteckie@gmail.com?subject=Migrate%20my%20repository) · [**Company monorepo? Get in touch**](mailto:shouteckie@gmail.com?subject=Company%20monorepo)
 
 ## What you get
 
-One pull request that moves your whole Jest 29 or 30 suite to Vitest 4. Code does the conversion, the same way every time. An AI model is called only for a test file that still fails afterwards, one file at a time, at most twice, with your own API key. You see every changed line.
+One pull request that moves your whole Jest 29 or 30 suite to Vitest 4. Code does the conversion, the same way every time. You see every changed line.
 
 Only tests, test setup, snapshots, configuration and package metadata can change. Your application source can't: a gate rejects the run if it does.
+
+## No key, no model
+
+Run it with no API key and it is 100% deterministic: the conversion and all six gates are plain code on your machine, using zero tokens.
+
+- **Privacy guarantee:** without a key, no request is made to any AI model, ever. The network is used only for what you'd expect: your package registry, and GitHub if you ask it to open the pull request.
+- **Often that's all you need.** Three of the five repositories below were migrated with zero model calls by the released package, running without a key: coverage-monitor-action, quadtree-ts and add-jira-info.
+- **If a test file still fails the gates,** for example one with complex mocks, it's put back as it was and listed in a draft. Nothing is guessed.
+- **A key is optional.** Add an Anthropic Console API key and those files can be repaired: one file at a time, at most twice each. An interactive run asks for the key only at that point; CI never waits for one.
 
 ## The 6-Gate SLA
 
@@ -32,8 +41,8 @@ Your own Prettier and ESLint run on the changed files too. A new lint or format 
 ## Your code stays yours
 
 - **Runs on your machines.** Your laptop or your own CI runner. There is no parallel-blitz server, and nothing is uploaded to us.
-- **Bring your own key.** Model repairs require an Anthropic Console API key ([how to get one](https://platform.claude.com/docs/en/get-api-key)). A Claude subscription login doesn't work. Calls go from your runner straight to Anthropic on your account.
-- **Your application source never leaves.** When a test file needs repair, only that test file, runner output scrubbed down to it, and the matching repair rule are sent.
+- **Your own key, only if you want repairs.** Model repairs require an Anthropic Console API key ([how to get one](https://platform.claude.com/docs/en/get-api-key)). A Claude subscription login doesn't work. Calls go from your runner straight to Anthropic on your account, and the key is never saved.
+- **Your application source never leaves.** With a key, when a test file needs repair, only that test file, runner output scrubbed down to it, and the matching repair rule are sent.
 - **Fails closed.** Every outgoing request is scanned for secrets first. A hit stops that file instead of sending it.
 - **No agent loose in your repository.** The model gets one file and returns one file. It can't browse, search or run anything.
 
@@ -55,7 +64,7 @@ These are local runs on public repositories. Their maintainers aren't customers 
 
 ## Get a run
 
-Email [shouteckie@gmail.com](mailto:shouteckie@gmail.com?subject=Migrate%20my%20repository) with your repository's package manager, Jest version and test count. No code needed. We'll tell you whether it fits, and send you the runner to use on your own machine or CI with your own Anthropic key.
+Email [shouteckie@gmail.com](mailto:shouteckie@gmail.com?subject=Migrate%20my%20repository) with your repository's package manager, Jest version and test count. No code needed. We'll tell you whether it fits, and send you the runner to use on your own machine or CI. An Anthropic key is optional.
 
 **Fits:** single-package TypeScript repositories on Jest 29 or 30, with npm, pnpm or Yarn (node_modules), and Node 20, 22 or 24+. Anything else is refused up front, with the reason, before any model call.
 
