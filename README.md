@@ -1,0 +1,62 @@
+# parallel-blitz
+
+**Jest to Vitest in one pull request, proven by six gates.**
+
+Up to 81% faster test runs. Zero application source edits. If your CI isn't green, you get 100% of your money back.
+
+[**Migrate a repository: $49 flat**](mailto:shouteckie@gmail.com?subject=Migrate%20my%20repository) · [**Company monorepo? Get in touch**](mailto:shouteckie@gmail.com?subject=Company%20monorepo)
+
+## What you get
+
+One pull request that moves your whole Jest 29 or 30 suite to Vitest 4. Code does the conversion, the same way every time. An AI model is called only for a test file that still fails afterwards, one file at a time, at most twice, with your own API key. You see every changed line.
+
+Only tests, test setup, snapshots, configuration and package metadata can change. Your application source can't: a gate rejects the run if it does.
+
+## The 6-Gate SLA
+
+A pull request is marked ready only when all six gates pass on your repository. Otherwise it stays a draft that lists what stopped and why.
+
+| Gate | What it proves |
+|---|---|
+| 1. Vitest exits clean | The migrated suite runs and passes. |
+| 2. Per-test parity | Every Jest test is still there, with the same result. |
+| 3. Assertion signature | No test lost an assertion or gained a skip. |
+| 4. Scope | No file outside the migration changed. |
+| 5. Typecheck ratchet | No new TypeScript error in any tsconfig. |
+| 6. Snapshots | None added, updated or orphaned. |
+
+Your own Prettier and ESLint run on the changed files too. A new lint or format error keeps the pull request a draft.
+
+**$49, or nothing.** If the migration pull request doesn't pass your CI, you get a 100% refund.
+
+## Your code stays yours
+
+- **Runs on your machines.** Your laptop or your own CI runner. There is no parallel-blitz server, and nothing is uploaded to us.
+- **Bring your own key.** Model calls go from your runner straight to Anthropic on your account.
+- **Your application source never leaves.** When a test file needs repair, only that test file, runner output scrubbed down to it, and the matching repair rule are sent.
+- **Fails closed.** Every outgoing request is scanned for secrets first. A hit stops that file instead of sending it.
+- **No agent loose in your repository.** The model gets one file and returns one file. It can't browse, search or run anything.
+
+## Measured results
+
+Measured with v1.0.2: the same tests, medians of nine runs alternating Jest and Vitest on one machine, coverage off on both sides.
+
+| Repository | Tests | Jest | Vitest | Change | Gates |
+|---|---:|---:|---:|---:|---:|
+| [zpao/qrcode.react](https://github.com/zpao/qrcode.react) | 54 | 2.71 s | 0.99 s | **-63%** | 6/6 |
+| Blind holdout 9 (undisclosed) | 9 | 3.79 s | 0.79 s | **-79%** | 6/6 |
+| [slavcodev/coverage-monitor-action](https://github.com/slavcodev/coverage-monitor-action) | 77 | 7.33 s | 1.43 s | **-80%** | 6/6 |
+| [timohausmann/quadtree-ts](https://github.com/timohausmann/quadtree-ts) | 105 | 5.02 s | 2.18 s | **-57%** | 6/6 |
+| [contractify/add-jira-info](https://github.com/contractify/add-jira-info) | 55 | 5.67 s | 1.09 s | **-81%** | 6/6 |
+
+Every Jest suite here runs through ts-jest, which type-checks while it tests. Vitest strips types without checking them, so part of the gain comes from that. Gate 5 proves the migration adds no type errors in any tsconfig you have, but if ts-jest was your only type check on tests, add a `tsc` step.
+
+These are local runs on public repositories. Their maintainers aren't customers and haven't endorsed this. Your result depends on your suite. The four other repositories we calibrate on ran 39% faster, 35% faster, 9% slower and 20% slower (medians of five runs).
+
+## Get a run
+
+Email [shouteckie@gmail.com](mailto:shouteckie@gmail.com?subject=Migrate%20my%20repository) with your repository's package manager, Jest version and test count. No code needed. We'll tell you whether it fits, and send you the runner to use on your own machine or CI with your own Anthropic key.
+
+**Fits:** single-package TypeScript repositories on Jest 29 or 30, with npm, pnpm or Yarn (node_modules), and Node 20, 22 or 24+. Anything else is refused up front, with the reason, before any model call.
+
+**Company monorepos:** not self-serve yet. [Email us about yours](mailto:shouteckie@gmail.com?subject=Company%20monorepo).
