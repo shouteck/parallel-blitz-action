@@ -32,7 +32,7 @@ Your own Prettier and ESLint run on the changed files too. A new lint or format 
 ## Your code stays yours
 
 - **Runs on your machines.** Your laptop or your own CI runner. There is no parallel-blitz server, and nothing is uploaded to us.
-- **Bring your own key.** Model calls go from your runner straight to Anthropic on your account.
+- **Bring your own key.** Model repairs require an Anthropic Console API key ([how to get one](https://platform.claude.com/docs/en/get-api-key)). A Claude subscription login doesn't work. Calls go from your runner straight to Anthropic on your account.
 - **Your application source never leaves.** When a test file needs repair, only that test file, runner output scrubbed down to it, and the matching repair rule are sent.
 - **Fails closed.** Every outgoing request is scanned for secrets first. A hit stops that file instead of sending it.
 - **No agent loose in your repository.** The model gets one file and returns one file. It can't browse, search or run anything.
