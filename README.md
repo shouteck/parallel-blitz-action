@@ -89,27 +89,11 @@ These are local runs on public repositories. Their maintainers aren't customers 
 
 ## Migrate your repo
 
-Add a workflow to the repository you want to migrate, then run it from the Actions tab:
+**How it works:** We run deterministic AST codemods across your repo and attach a verified 6-Gate Equivalence Report to your PR.
 
-```yaml
-name: Migrate to Vitest
-on: workflow_dispatch
-permissions:
-  contents: write
-  pull-requests: write
-jobs:
-  migrate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: shouteck/parallel-blitz-action@v1.0.8
-        with:
-          license-key: ${{ secrets.PARALLEL_BLITZ_LICENSE_KEY }}
-          # Optional, for one-file repairs:
-          # model-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
-```
+**Get your repo migrated:** Reach out to [shouteckie@gmail.com](mailto:shouteckie@gmail.com?subject=Migrate%20my%20repository) with your repo link, or look out for our Trojan Horse migration PRs on popular OSS projects.
 
-It opens or updates a pull request. Need help with a large or unusual codebase? [Request an assisted enterprise migration](mailto:shouteckie@gmail.com?subject=Parallel%20Blitz%20Assisted%20Migration).
+Need help with a large or unusual codebase? [Request an assisted enterprise migration](mailto:shouteckie@gmail.com?subject=Parallel%20Blitz%20Assisted%20Migration).
 
 ## Get a run
 
